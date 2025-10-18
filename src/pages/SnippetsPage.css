@@ -1,0 +1,22 @@
+.snippets-page {
+    padding: 2rem 0;
+}
+
+.snippets-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #1f2429;
+    padding-bottom: 1rem;
+}
+
+.snippets-header h2 {
+    color: #ffffff;
+}
+
+.no-snippets {
+    text-align: center;
+    margin-top: 4rem;
+    color: #6f757f;
+}

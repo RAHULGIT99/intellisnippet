@@ -1,0 +1,66 @@
+.navbar {
+    background: var(--navbar-bg);
+    color: var(--navbar-text);
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--navbar-border);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 2rem; 
+    box-sizing: border-box;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navbar-text);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.navbar-links a {
+    color: var(--navbar-text);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.navbar-links a:hover {
+    color: var(--primary);
+}
+
+/* The old .btn-logout class has been removed */
+
+/* Updated rule for all primary buttons */
+.btn.btn-primary {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.btn.btn-primary:hover {
+    background-color: var(--button-hover);
+    color: var(--button-text);
+}

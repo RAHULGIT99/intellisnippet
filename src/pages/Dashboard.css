@@ -1,0 +1,97 @@
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.dashboard-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.75rem;
+    padding: 2rem 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.dashboard-copy {
+    flex: 1 1 300px;
+}
+
+.dashboard-copy h1 {
+    font-size: 2.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.dashboard-copy p {
+    max-width: 540px;
+    color: var(--text-secondary);
+}
+
+.dashboard-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 220px;
+}
+
+.dashboard-actions label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.dashboard-actions select {
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-actions select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.dashboard-actions select:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.dashboard-hint {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.dashboard-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.75rem 2rem;
+    box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 768px) {
+    .dashboard-hero {
+        padding: 1.75rem;
+    }
+
+    .panel {
+        padding: 1.5rem;
+    }
+}

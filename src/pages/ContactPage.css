@@ -1,0 +1,53 @@
+.contact-page {
+    padding: 3rem 0;
+}
+
+.contact-content {
+    max-width: 680px;
+}
+
+.contact-content h1 {
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.contact-content p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 2rem;
+}
+
+.contact-card h3 {
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.contact-email {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.contact-email:hover {
+    color: var(--accent-strong);
+}
+
+.contact-footnote {
+    margin-top: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.contact-text {
+    color: var(--text-secondary);
+}

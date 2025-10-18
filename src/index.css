@@ -1,13 +1,178 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+:root,
+body[data-theme='light'],
+body:not([data-theme]) {
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --surface-muted: #eef2ff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent: #2563eb;
+    --accent-strong: #1d4ed8;
+    --border: #e2e8f0;
+    --shadow: 0 34px 60px rgba(15, 23, 42, 0.08);
+    --shadow-soft: 0 18px 38px rgba(15, 23, 42, 0.06);
+    --chip-bg: rgba(37, 99, 235, 0.1);
+    --chip-text: #1d4ed8;
+}
+
+body[data-theme='dark'] {
+    --background: #0f172a;
+    --surface: #111827;
+    --surface-muted: #1f2937;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5f5;
+    --accent: #60a5fa;
+    --accent-strong: #3b82f6;
+    --border: #1f2937;
+    --shadow: 0 30px 70px rgba(2, 6, 23, 0.72);
+    --shadow-soft: 0 18px 45px rgba(2, 6, 23, 0.5);
+    --chip-bg: rgba(96, 165, 250, 0.18);
+    --chip-text: #bfdbfe;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.7;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: var(--surface-muted);
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-strong);
+}
+
+.form-container {
+    max-width: 420px;
+    margin: 4rem auto;
+    padding: 2.5rem;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.form-container h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text-primary);
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.form-error {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.section-heading h2 {
+    font-size: 1.5rem;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+}
+
+.empty-state {
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 1px dashed var(--border);
+    background: var(--surface-muted);
+    color: var(--text-secondary);
+    text-align: center;
 }
