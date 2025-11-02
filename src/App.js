@@ -1,53 +1,43 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
-import { useTheme } from './context/ThemeContext';
-import Dashboard from './pages/Dashboard';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
-import ContactPage from './pages/ContactPage';
-import AboutPage from './pages/AboutPage';
-import './App.css';
+import SnippetsPage from './pages/SnippetsPage';
+import CoverPage from './pages/CoverPage';
+import OtpVerificationPage from './pages/OtpVerificationPage';
+import Navbar from './pages/Navbar';
+import Contact from './pages/Contact';  
+import About from './pages/About';
 
-const App = () => {
-    const { theme, toggleTheme } = useTheme();
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem('token');
+  const isAuthenticated = !!token;
+  // The LoginPage will need to be updated to display this message from location state.
+  return isAuthenticated ? children : <Navigate to="/login" state={{ message: "Please login to view snippets." }} replace />;
+}
 
-    return (
-        <Router>
-            <div className="app-shell">
-                <header className="global-header">
-                    <div className="brand">
-                        <span className="brand-title">EventPilot</span>
-                        <span className="brand-subtitle">A focused workspace for coordinated event planning.</span>
-                    </div>
-                    <nav className="nav-links">
-                        <NavLink to="/" end>Dashboard</NavLink>
-                        <NavLink to="/about">About</NavLink>
-                        <NavLink to="/contact">Contact</NavLink>
-                        <NavLink to="/login">Login</NavLink>
-                        <NavLink to="/register">Register</NavLink>
-                    </nav>
-                    <button
-                        type="button"
-                        className="theme-toggle"
-                        onClick={toggleTheme}
-                        aria-label="Toggle light or dark mode"
-                    >
-                        {theme === 'dark' ? '🌙' : '☀️'}
-                    </button>
-                </header>
-
-                <main className="app-main">
-                    <Routes>
-                        <Route path="/" element={<Dashboard />} />
-                        <Route path="/about" element={<AboutPage />} />
-                        <Route path="/contact" element={<ContactPage />} />
-                        <Route path="/login" element={<LoginPage />} />
-                        <Route path="/register" element={<RegisterPage />} />
-                    </Routes>
-                </main>
-            </div>
-        </Router>
-    );
-};
-
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<CoverPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/otp-verification" element={<OtpVerificationPage />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route
+          path="/snippets"
+          element={
+            <ProtectedRoute>
+              <SnippetsPage />
+            </ProtectedRoute>
+          }
+        />
+        {/* fallback to main cover page */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
